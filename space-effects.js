@@ -1,6 +1,6 @@
 /**
  * Space Effects & WebGL Engine
- * - Fullscreen / Hero GLSL Fragment Shader (Cosmic Nebula & Energy Warp)
+ * - Fullscreen / Hero GLSL Fragment Shader (Cosmic Plasma & Warp)
  * - Three.js 3D Background Objects (Interactive orientation & mouse response)
  * - Scroll Entrance Animations (Left & Right coming to center)
  * - Custom Space Theme Cursor (Star trail, magnetic reticle, lerp smooth motion)
@@ -9,12 +9,12 @@
 (function () {
     'use strict';
 
-    // Global mouse state
+    // Global mouse tracking state
     const mouse = {
-        x: 0,
-        y: 0,
-        targetX: 0,
-        targetY: 0,
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+        targetX: window.innerWidth / 2,
+        targetY: window.innerHeight / 2,
         normX: 0,
         normY: 0,
         targetNormX: 0,
@@ -38,19 +38,66 @@
 
 
     /* =========================================================
-       1. GLSL FRAGMENT SHADER BACKGROUND (HERO CANVAS)
+       1. SCROLL-TRIGGERED ENTRANCE ANIMATIONS (RUNS FIRST & REVEALS IMMEDIATELY)
+       ========================================================= */
+
+    function initScrollReveal() {
+        const revealElements = document.querySelectorAll('[data-scroll-reveal], .reveal-on-scroll');
+        if (!revealElements.length) return;
+
+        // Reveal elements that are already inside or near the current viewport on page load
+        function checkViewportElements() {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+                    el.classList.add('is-visible');
+                }
+            });
+        }
+
+        checkViewportElements();
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.05
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Backup safety: ensure everything visible after 1 second
+        setTimeout(checkViewportElements, 1000);
+    }
+
+
+    /* =========================================================
+       2. GLSL FRAGMENT SHADER BACKGROUND (HERO CANVAS)
        ========================================================= */
 
     function initGLSLShader() {
         const canvas = document.getElementById('glsl-hero-canvas');
         if (!canvas) return;
 
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        if (!gl) return;
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) {
+            console.warn("WebGL not supported for GLSL hero shader.");
+            return;
+        }
 
         function resizeCanvas() {
-            canvas.width = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
-            canvas.height = canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
+            const parent = canvas.parentElement || document.body;
+            canvas.width = parent.clientWidth || window.innerWidth;
+            canvas.height = parent.clientHeight || window.innerHeight;
             gl.viewport(0, 0, canvas.width, canvas.height);
         }
         resizeCanvas();
@@ -64,7 +111,7 @@
             }
         `;
 
-        // Meaningfully remixed GLSL Fragment Shader: Cosmic Plasma & Warp Grid
+        // Fully portable, highly dynamic GLSL Fragment Shader: Cosmic Plasma Nebula
         const fsSource = `
             precision highp float;
 
@@ -72,7 +119,7 @@
             uniform float u_time;
             uniform vec2 u_mouse;
 
-            // Simplex noise helper
+            // Simplex Noise algorithm
             vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
             vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
             vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
@@ -90,8 +137,8 @@
                 vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
                     + i.x + vec3(0.0, i1.x, 1.0 ));
                 vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
-                m = m*m ;
-                m = m*m ;
+                m = m*m;
+                m = m*m;
                 vec3 x = 2.0 * fract(p * C.www) - 1.0;
                 vec3 h = abs(x) - 0.5;
                 vec3 ox = floor(x + 0.5);
@@ -106,40 +153,40 @@
             void main() {
                 vec2 st = (gl_FragCoord.xy * 2.0 - u_resolution.xy) / min(u_resolution.x, u_resolution.y);
                 
-                // Distort with mouse vector
-                vec2 mouseOffset = (u_mouse / u_resolution - 0.5) * 0.4;
+                // Distort space coordinates with mouse position
+                vec2 mouseOffset = (u_mouse / u_resolution - 0.5) * 0.5;
                 st += mouseOffset;
 
-                float t = u_time * 0.25;
+                float t = u_time * 0.3;
 
-                // Create organic nebula vortex field
-                float n1 = snoise(st * 1.8 + vec2(t * 0.4, t * 0.3));
-                float n2 = snoise(st * 3.5 - vec2(t * 0.6, n1));
-                float n3 = snoise(st * 6.0 + vec2(n2, t * 0.5));
+                // Organic plasma vortex noise layers
+                float n1 = snoise(st * 1.6 + vec2(t * 0.35, t * 0.25));
+                float n2 = snoise(st * 3.2 - vec2(t * 0.5, n1));
+                float n3 = snoise(st * 5.5 + vec2(n2, t * 0.45));
 
                 float nebula = n1 * 0.5 + n2 * 0.3 + n3 * 0.2;
 
-                // Color palette definition (Deep Space Dark -> Purple -> Blue -> Pink highlight)
-                vec3 darkBg = vec3(0.02, 0.02, 0.04);
+                // Rich palette definition (Dark Space Indigo -> Purple -> Cyan -> Pink energy)
+                vec3 darkBg   = vec3(0.03, 0.03, 0.06);
                 vec3 purpleCol = vec3(0.54, 0.36, 0.96); // #8b5cf6
                 vec3 blueCol   = vec3(0.22, 0.74, 0.97); // #38bdf8
                 vec3 pinkCol   = vec3(0.92, 0.28, 0.60); // #ec4899
 
                 vec3 color = mix(darkBg, purpleCol, smoothstep(-0.2, 0.6, nebula));
-                color = mix(color, blueCol, smoothstep(0.2, 0.8, n2));
-                color = mix(color, pinkCol, pow(max(0.0, n3), 2.5) * 0.5);
+                color = mix(color, blueCol, smoothstep(0.1, 0.75, n2));
+                color = mix(color, pinkCol, pow(max(0.0, n3), 2.2) * 0.6);
 
-                // Subtle cosmic grid lines
-                vec2 grid = abs(fract(st * 8.0 - 0.5) - 0.5) / fwidth(st * 8.0);
+                // Portable cosmic grid without derivatives
+                vec2 grid = abs(fract(st * 7.0 - 0.5) - 0.5);
                 float line = min(grid.x, grid.y);
-                float gridPattern = 1.0 - min(line, 1.0);
-                color += vec3(0.3, 0.2, 0.6) * gridPattern * 0.06;
+                float gridPattern = smoothstep(0.035, 0.0, line);
+                color += vec3(0.35, 0.25, 0.7) * gridPattern * 0.08;
 
-                // Radial vignette fade out
+                // Radial vignette edge blend
                 float dist = length(st);
-                float alpha = smoothstep(1.8, 0.4, dist);
+                float alpha = smoothstep(1.9, 0.3, dist);
 
-                gl_FragColor = vec4(color * alpha, alpha * 0.85);
+                gl_FragColor = vec4(color * alpha, alpha * 0.9);
             }
         `;
 
@@ -148,7 +195,7 @@
             gl.shaderSource(shader, source);
             gl.compileShader(shader);
             if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                console.error(gl.getShaderInfoLog(shader));
+                console.error("Shader Compile Error:", gl.getShaderInfoLog(shader));
                 gl.deleteShader(shader);
                 return null;
             }
@@ -157,10 +204,17 @@
 
         const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
         const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return;
+
         const program = gl.createProgram();
         gl.attachShader(program, vs);
         gl.attachShader(program, fs);
         gl.linkProgram(program);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            console.error("Program Link Error:", gl.getProgramInfoLog(program));
+            return;
+        }
 
         const positionBuffer = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
@@ -178,7 +232,7 @@
         const timeLoc = gl.getUniformLocation(program, "u_time");
         const mouseLoc = gl.getUniformLocation(program, "u_mouse");
 
-        let startTime = performance.now();
+        const startTime = performance.now();
 
         function renderGLSL() {
             updateMouseLerp();
@@ -206,12 +260,15 @@
 
 
     /* =========================================================
-       2. THREE.JS 3D BACKGROUND OBJECTS (INTERACTIVE MOUSE ORIENTATION)
+       3. THREE.JS 3D BACKGROUND OBJECTS (INTERACTIVE ORIENTATION)
        ========================================================= */
 
     function initThreeJSBackground() {
         const canvas = document.getElementById('three-bg-canvas');
-        if (!canvas || typeof THREE === 'undefined') return;
+        if (!canvas || typeof THREE === 'undefined') {
+            console.warn("Three.js not found or canvas missing.");
+            return;
+        }
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -221,50 +278,48 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-        // Group containing all floating 3D objects
         const objectsGroup = new THREE.Group();
         scene.add(objectsGroup);
 
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
         scene.add(ambientLight);
 
-        const pointLight1 = new THREE.PointLight(0x8b5cf6, 2, 50); // Purple light
-        pointLight1.position.set(10, 10, 10);
+        const pointLight1 = new THREE.PointLight(0x8b5cf6, 2.5, 60);
+        pointLight1.position.set(12, 12, 12);
         scene.add(pointLight1);
 
-        const pointLight2 = new THREE.PointLight(0x38bdf8, 2, 50); // Blue light
-        pointLight2.position.set(-10, -10, 10);
+        const pointLight2 = new THREE.PointLight(0x38bdf8, 2.5, 60);
+        pointLight2.position.set(-12, -12, 12);
         scene.add(pointLight2);
 
-        // Geometries for space objects
+        // 3D Geometries
         const geometries = [
-            new THREE.IcosahedronGeometry(1.2, 0),
-            new THREE.TorusGeometry(1.0, 0.3, 16, 50),
-            new THREE.OctahedronGeometry(1.1, 0),
-            new THREE.DodecahedronGeometry(1.0, 0),
-            new THREE.TorusKnotGeometry(0.8, 0.25, 64, 16)
+            new THREE.IcosahedronGeometry(1.3, 0),
+            new THREE.TorusGeometry(1.1, 0.35, 16, 50),
+            new THREE.OctahedronGeometry(1.2, 0),
+            new THREE.DodecahedronGeometry(1.1, 0),
+            new THREE.TorusKnotGeometry(0.85, 0.28, 64, 16)
         ];
 
-        // Materials
-        const createWireframeMaterial = (color) => new THREE.MeshStandardMaterial({
-            color: color,
+        const createWireframeMat = (colorHex) => new THREE.MeshStandardMaterial({
+            color: colorHex,
             wireframe: true,
-            roughness: 0.2,
-            metalness: 0.8,
-            emissive: color,
-            emissiveIntensity: 0.2
+            roughness: 0.15,
+            metalness: 0.85,
+            emissive: colorHex,
+            emissiveIntensity: 0.25
         });
 
         const materials = [
-            createWireframeMaterial(0x8b5cf6), // Neon Purple
-            createWireframeMaterial(0x38bdf8), // Cyan Blue
-            createWireframeMaterial(0xec4899), // Pink
-            createWireframeMaterial(0xa78bfa)  // Purple Light
+            createWireframeMat(0x8b5cf6), // Purple
+            createWireframeMat(0x38bdf8), // Cyan
+            createWireframeMat(0xec4899), // Pink
+            createWireframeMat(0xa78bfa)  // Purple Light
         ];
 
         const objectsList = [];
-        const numObjects = 14;
+        const numObjects = 16;
 
         for (let i = 0; i < numObjects; i++) {
             const geom = geometries[i % geometries.length];
@@ -272,23 +327,22 @@
 
             const mesh = new THREE.Mesh(geom, mat);
 
-            // Spread out in 3D space
-            mesh.position.x = (Math.random() - 0.5) * 32;
-            mesh.position.y = (Math.random() - 0.5) * 45;
-            mesh.position.z = (Math.random() - 0.5) * 15 - 2;
+            // Spread nicely in 3D space
+            mesh.position.x = (Math.random() - 0.5) * 34;
+            mesh.position.y = (Math.random() - 0.5) * 48;
+            mesh.position.z = (Math.random() - 0.5) * 16 - 2;
 
             mesh.rotation.x = Math.random() * Math.PI;
             mesh.rotation.y = Math.random() * Math.PI;
 
-            const scale = 0.6 + Math.random() * 0.7;
+            const scale = 0.65 + Math.random() * 0.75;
             mesh.scale.set(scale, scale, scale);
 
-            // Custom metadata for animation & interaction
             mesh.userData = {
                 baseScale: scale,
-                rotSpeedX: (Math.random() - 0.5) * 0.015,
-                rotSpeedY: (Math.random() - 0.5) * 0.015,
-                floatSpeed: 0.001 + Math.random() * 0.002,
+                rotSpeedX: (Math.random() - 0.5) * 0.018,
+                rotSpeedY: (Math.random() - 0.5) * 0.018,
+                floatSpeed: 0.0012 + Math.random() * 0.002,
                 floatOffset: Math.random() * Math.PI * 2
             };
 
@@ -296,81 +350,69 @@
             objectsList.push(mesh);
         }
 
-        // Particle Starfield in background
-        const particlesCount = 250;
+        // Particle Starfield
+        const particlesCount = 300;
         const particleGeo = new THREE.BufferGeometry();
         const positions = new Float32Array(particlesCount * 3);
         const colors = new Float32Array(particlesCount * 3);
 
         for (let i = 0; i < particlesCount * 3; i += 3) {
-            positions[i] = (Math.random() - 0.5) * 40;
-            positions[i + 1] = (Math.random() - 0.5) * 50;
-            positions[i + 2] = (Math.random() - 0.5) * 20 - 5;
+            positions[i] = (Math.random() - 0.5) * 45;
+            positions[i + 1] = (Math.random() - 0.5) * 55;
+            positions[i + 2] = (Math.random() - 0.5) * 22 - 5;
 
-            // Cosmic colors (blue / purple / white)
-            const r = 0.5 + Math.random() * 0.5;
-            const g = 0.6 + Math.random() * 0.4;
-            const b = 0.9 + Math.random() * 0.1;
-            colors[i] = r;
-            colors[i + 1] = g;
-            colors[i + 2] = b;
+            colors[i] = 0.5 + Math.random() * 0.5;
+            colors[i + 1] = 0.6 + Math.random() * 0.4;
+            colors[i + 2] = 0.9 + Math.random() * 0.1;
         }
 
         particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
         const particleMat = new THREE.PointsMaterial({
-            size: 0.12,
+            size: 0.13,
             vertexColors: true,
             transparent: true,
-            opacity: 0.8
+            opacity: 0.85
         });
 
         const starField = new THREE.Points(particleGeo, particleMat);
         scene.add(starField);
 
-        // Resize handler
+        // Window Resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // Animation Loop
-        let clock = new THREE.Clock();
+        const clock = new THREE.Clock();
 
         function animateThree() {
             requestAnimationFrame(animateThree);
 
             const elapsedTime = clock.getElapsedTime();
 
-            // Smoothly rotate the whole group based on mouse position (Orientation change)
-            const targetGroupRotY = mouse.normX * 0.35;
-            const targetGroupRotX = -mouse.normY * 0.35;
+            // Smooth orientation rotation based on cursor position
+            const targetGroupRotY = mouse.normX * 0.4;
+            const targetGroupRotX = -mouse.normY * 0.4;
 
             objectsGroup.rotation.y += (targetGroupRotY - objectsGroup.rotation.y) * 0.05;
             objectsGroup.rotation.x += (targetGroupRotX - objectsGroup.rotation.x) * 0.05;
 
-            // Parallax shift based on scroll position
+            // Parallax scroll effect
             const scrollY = window.scrollY || window.pageYOffset;
-            camera.position.y = -scrollY * 0.008;
+            camera.position.y = -scrollY * 0.007;
 
-            // Update individual 3D objects
+            // Rotate floating meshes
             objectsList.forEach((mesh) => {
                 const data = mesh.userData;
-
-                // Floating up & down
                 mesh.position.y += Math.sin(elapsedTime * 1.5 + data.floatOffset) * data.floatSpeed;
-
-                // Base rotation
                 mesh.rotation.x += data.rotSpeedX;
                 mesh.rotation.y += data.rotSpeedY;
-
-                // Additional tilt orientation toward mouse
-                mesh.rotation.z = Math.sin(elapsedTime + data.floatOffset) * 0.15 + mouse.normX * 0.2;
+                mesh.rotation.z = Math.sin(elapsedTime + data.floatOffset) * 0.15 + mouse.normX * 0.25;
             });
 
-            // Slowly rotate stars
             starField.rotation.y = elapsedTime * 0.02;
 
             renderer.render(scene, camera);
@@ -381,44 +423,10 @@
 
 
     /* =========================================================
-       3. SCROLL-TRIGGERED ENTRANCE ANIMATIONS (LEFT & RIGHT TO CENTER)
-       ========================================================= */
-
-    function initScrollReveal() {
-        const revealElements = document.querySelectorAll('[data-scroll-reveal], .reveal-on-scroll');
-
-        if (!revealElements.length) return;
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -60px 0px',
-            threshold: 0.12
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, observerOptions);
-
-        revealElements.forEach((el, index) => {
-            if (!el.hasAttribute('data-scroll-reveal')) {
-                const direction = index % 2 === 0 ? 'left' : 'right';
-                el.setAttribute('data-scroll-reveal', direction);
-            }
-            observer.observe(el);
-        });
-    }
-
-
-    /* =========================================================
-       4. CUSTOM SPACE THEME CURSOR WITH TRAIL AND MAGNETIC HOVER
+       4. CUSTOM SPACE THEME CURSOR
        ========================================================= */
 
     function initCustomSpaceCursor() {
-        // Touch device check
         if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
             return;
         }
@@ -444,14 +452,14 @@
         const cursorDot = document.getElementById('space-cursor-dot');
         const cursorRing = document.getElementById('space-cursor-ring');
 
-        let ringX = 0, ringY = 0;
+        let ringX = mouse.x, ringY = mouse.y;
         let isHovered = false;
 
         function updateCursor() {
             cursorDot.style.transform = `translate3d(${mouse.targetX}px, ${mouse.targetY}px, 0)`;
 
-            ringX += (mouse.targetX - ringX) * 0.18;
-            ringY += (mouse.targetY - ringY) * 0.18;
+            ringX += (mouse.targetX - ringX) * 0.2;
+            ringY += (mouse.targetY - ringY) * 0.2;
 
             const scale = isHovered ? 1.85 : 1.0;
             cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) scale(${scale})`;
@@ -511,14 +519,20 @@
 
 
     /* =========================================================
-       INITIALIZATION
+       INITIALIZATION WITH SAFE FALLBACKS
        ========================================================= */
 
-    document.addEventListener('DOMContentLoaded', () => {
-        initGLSLShader();
-        initThreeJSBackground();
-        initScrollReveal();
-        initCustomSpaceCursor();
-    });
+    function boot() {
+        try { initScrollReveal(); } catch (e) { console.error('ScrollReveal Error:', e); }
+        try { initCustomSpaceCursor(); } catch (e) { console.error('Cursor Error:', e); }
+        try { initGLSLShader(); } catch (e) { console.error('GLSL Shader Error:', e); }
+        try { initThreeJSBackground(); } catch (e) { console.error('ThreeJS Error:', e); }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
 
 })();
