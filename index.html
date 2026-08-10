@@ -3,384 +3,1054 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sanaaya Jaiswal — Fashion design portfolio, creative projects, illustrations and personal aesthetic.">
-    <title>Sanaaya Jaiswal | Fashion Design Portfolio</title>
+
+    <title>Vedang Jaiswal | CSE Student & Developer</title>
+
+    <meta
+        name="description"
+        content="Portfolio of Vedang Jaiswal — B.E. CSE student at Bangalore Institute of Technology, programmer, competitive programming enthusiast, developer and aspiring hackathon cracker."
+    >
+
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 </head>
 
 <body>
+
+    <!-- ================= NAVBAR ================= -->
+
     <header class="navbar">
-        <a href="#home" class="logo">SJ<span>.</span></a>
+        <div class="container nav-container">
 
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#vision">Vision</a>
-            <a href="#contact">Contact</a>
-        </nav>
+            <a href="#home" class="logo">
+                <span>&lt;</span>Veduisback<span>/&gt;</span>
+            </a>
 
-        <a href="#contact" class="nav-button">Let's connect</a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Journey</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a
+                href="https://github.com/Veduisback"
+                target="_blank"
+                class="nav-github"
+            >
+                GitHub ↗
+            </a>
+
+        </div>
     </header>
 
+
+    <!-- ================= HERO ================= -->
+
     <main>
-        <!-- HERO -->
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <p class="eyebrow">FASHION • ART • CREATIVITY</p>
 
-                <h1>Hi, I'm <span>Sanaaya.</span></h1>
+        <section id="home" class="hero">
 
-                <h2>
-                    A creative student turning
-                    <em>ideas into visual stories.</em>
-                </h2>
+            <div class="hero-grid"></div>
 
-                <p class="hero-text">
-                    I'm a Class 12 humanities student from India with a passion for
-                    fashion design, illustration, beauty, styling and creating
-                    visually expressive concepts.
-                </p>
+            <div class="container hero-container">
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="button primary">Explore my work</a>
-                    <a href="#about" class="button secondary">More about me</a>
-                </div>
-            </div>
+                <div class="hero-content">
 
-            <div class="hero-art">
-                <div class="art-card card-one">
-                    <span>01</span>
-                    <strong>FASHION</strong>
-                </div>
-                <div class="art-card card-two">
-                    <span>02</span>
-                    <strong>ILLUSTRATION</strong>
-                </div>
-                <div class="art-card card-three">
-                    <span>03</span>
-                    <strong>VISION</strong>
-                </div>
-                <div class="sparkle sparkle-one">✦</div>
-                <div class="sparkle sparkle-two">✧</div>
-            </div>
-        </section>
-
-        <!-- MARQUEE -->
-        <div class="marquee">
-            <div class="marquee-track">
-                <span>FASHION DESIGN</span><b>✦</b>
-                <span>ILLUSTRATION</span><b>✦</b>
-                <span>STYLING</span><b>✦</b>
-                <span>VISUAL ART</span><b>✦</b>
-                <span>CREATIVE DIRECTION</span><b>✦</b>
-                <span>FASHION DESIGN</span><b>✦</b>
-                <span>ILLUSTRATION</span><b>✦</b>
-            </div>
-        </div>
-
-        <!-- ABOUT -->
-        <section class="section about" id="about">
-            <div class="section-label">01 / ABOUT ME</div>
-
-            <div class="about-grid">
-                <div>
-                    <p class="big-text">
-                        I love creating things that feel
-                        <span>personal, expressive and visually memorable.</span>
-                    </p>
-                </div>
-
-                <div class="about-copy">
-                    <p>
-                        I'm currently studying in Class 12 with a Humanities background,
-                        studying English, Psychology, Political Science, Economics,
-                        Fine Arts and Sociology.
+                    <p class="eyebrow">
+                        <span class="status-dot"></span>
+                        B.E. CSE Student • Bangalore
                     </p>
 
-                    <p>
-                        My strongest creative interest is fashion. I enjoy drawing,
-                        experimenting with styling, building visual concepts and
-                        exploring how clothing, colour, accessories and beauty can
-                        communicate personality.
+                    <h1>
+                        Hi, I'm
+                        <span class="gradient-text">Vedang Jaiswal.</span>
+                    </h1>
+
+                    <h2>
+                        I build things,
+                        <span class="typing-highlight">break things</span>,
+                        and learn how they work.
+                    </h2>
+
+                    <p class="hero-description">
+                        Computer Science Engineering student at Bangalore Institute
+                        of Technology with a passion for programming, competitive
+                        programming, AI, web development, game development and
+                        hackathons.
                     </p>
 
-                    <p>
-                        I'm working towards studying Fashion Design in India and
-                        eventually building a fashion label of my own.
-                    </p>
+                    <div class="hero-buttons">
 
-                    <div class="mini-facts">
-                        <div>
-                            <strong>01</strong>
-                            <span>Fashion-focused</span>
+                        <a href="#projects" class="btn btn-primary">
+                            View My Work
+                            <span>→</span>
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/vedang-jaiswal-83a906317/"
+                            target="_blank"
+                            class="btn btn-secondary"
+                        >
+                            LinkedIn ↗
+                        </a>
+
+                    </div>
+
+                    <div class="hero-stats">
+
+                        <div class="stat">
+                            <strong>100+</strong>
+                            <span>Days Coding</span>
                         </div>
-                        <div>
-                            <strong>02</strong>
-                            <span>Fine Arts lover</span>
+
+                        <div class="stat">
+                            <strong>C++</strong>
+                            <span>Primary Focus</span>
                         </div>
-                        <div>
-                            <strong>03</strong>
-                            <span>Future designer</span>
+
+                        <div class="stat">
+                            <strong>AI</strong>
+                            <span>Exploring</span>
                         </div>
+
+                        <div class="stat">
+                            <strong>∞</strong>
+                            <span>Things to Build</span>
+                        </div>
+
                     </div>
+
                 </div>
-            </div>
-        </section>
 
-        <!-- SKILLS -->
-        <section class="section skills-section" id="skills">
-            <div class="section-label">02 / WHAT I DO</div>
 
-            <div class="section-heading">
-                <h2>Creative <em>toolkit</em></h2>
-                <p>
-                    The areas I naturally gravitate towards and want to keep
-                    developing as a designer.
-                </p>
-            </div>
+                <!-- Terminal -->
 
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <span class="number">01</span>
-                    <div class="skill-icon">✎</div>
-                    <h3>Drawing & Illustration</h3>
-                    <p>Sketching ideas, creating visual compositions and developing concepts by hand.</p>
-                </article>
+                <div class="hero-terminal">
 
-                <article class="skill-card featured">
-                    <span class="number">02</span>
-                    <div class="skill-icon">◌</div>
-                    <h3>Fashion Design</h3>
-                    <p>Exploring silhouettes, colour palettes, styling, outfits and the visual language of clothing.</p>
-                </article>
+                    <div class="terminal-header">
 
-                <article class="skill-card">
-                    <span class="number">03</span>
-                    <div class="skill-icon">◇</div>
-                    <h3>Styling</h3>
-                    <p>Combining clothes, accessories, hair and makeup to create cohesive looks.</p>
-                </article>
+                        <div class="terminal-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
 
-                <article class="skill-card">
-                    <span class="number">04</span>
-                    <div class="skill-icon">✦</div>
-                    <h3>Visual Aesthetics</h3>
-                    <p>Building Pinterest-inspired visual worlds through colour, textures, objects and details.</p>
-                </article>
+                        <span class="terminal-title">
+                            vedang@portfolio ~
+                        </span>
 
-                <article class="skill-card">
-                    <span class="number">05</span>
-                    <div class="skill-icon">⌁</div>
-                    <h3>Creative Research</h3>
-                    <p>Exploring trends, references, culture and visual inspiration to develop new ideas.</p>
-                </article>
-
-                <article class="skill-card">
-                    <span class="number">06</span>
-                    <div class="skill-icon">+</div>
-                    <h3>Creative Direction</h3>
-                    <p>Turning individual ideas into a complete concept with a consistent visual identity.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="section projects" id="projects">
-            <div class="section-label">03 / SELECTED WORK</div>
-
-            <div class="section-heading">
-                <h2>Things I've been <em>creating</em></h2>
-                <p>
-                    A growing collection of school, art, fashion and visual
-                    exploration projects.
-                </p>
-            </div>
-
-            <div class="project-list">
-                <article class="project project-large">
-                    <div class="project-visual fashion-visual">
-                        <span class="visual-word">FASHION</span>
-                        <span class="visual-caption">01 — Design exploration</span>
                     </div>
-                    <div class="project-info">
-                        <p>01 / FASHION</p>
-                        <h3>Fashion Design Exploration</h3>
+
+                    <div class="terminal-body">
+
                         <p>
-                            Exploring outfit construction, styling combinations,
-                            accessories, colour stories and the process of turning
-                            inspiration into wearable ideas.
+                            <span class="terminal-green">vedang@dev</span>:
+                            <span class="terminal-blue">~</span>$
+                            whoami
                         </p>
-                    </div>
-                </article>
 
-                <article class="project">
-                    <div class="project-visual art-visual">
-                        <span class="visual-word">ART</span>
-                        <span class="visual-caption">02 — Fine arts</span>
-                    </div>
-                    <div class="project-info">
-                        <p>02 / FINE ARTS</p>
-                        <h3>Illustration & Visual Art</h3>
+                        <p class="terminal-output">
+                            Vedang Jaiswal
+                        </p>
+
                         <p>
-                            Hand-drawn artwork, experiments with colour and
-                            compositions developed through Fine Arts.
+                            <span class="terminal-green">vedang@dev</span>:
+                            <span class="terminal-blue">~</span>$
+                            cat interests.txt
                         </p>
-                    </div>
-                </article>
 
-                <article class="project">
-                    <div class="project-visual aesthetic-visual">
-                        <span class="visual-word">MOOD</span>
-                        <span class="visual-caption">03 — Visual identity</span>
-                    </div>
-                    <div class="project-info">
-                        <p>03 / CREATIVE DIRECTION</p>
-                        <h3>Aesthetic & Moodboard Studies</h3>
+                        <p class="terminal-output">
+                            C++<br>
+                            Python<br>
+                            Competitive Programming<br>
+                            Artificial Intelligence<br>
+                            Web Development<br>
+                            Unity & Game Development<br>
+                            Hackathons
+                        </p>
+
                         <p>
-                            Building visual worlds using palettes, textures,
-                            interiors, fashion references and small styling details.
+                            <span class="terminal-green">vedang@dev</span>:
+                            <span class="terminal-blue">~</span>$
+                            ./build_future.sh
                         </p>
-                    </div>
-                </article>
 
-                <article class="project project-wide">
-                    <div class="project-visual portfolio-visual">
-                        <span class="visual-word">12TH</span>
-                        <span class="visual-caption">04 — Student work</span>
-                    </div>
-                    <div class="project-info">
-                        <p>04 / ACADEMIC</p>
-                        <h3>Humanities & Creative Projects</h3>
-                        <p>
-                            Combining research and creativity across Sociology,
-                            Psychology, Fine Arts, Political Science, Economics
-                            and English.
+                        <p class="terminal-success">
+                            ✓ Building something awesome...
                         </p>
+
+                        <span class="cursor"></span>
+
                     </div>
-                </article>
-            </div>
-        </section>
 
-        <!-- EDUCATION -->
-        <section class="section education" id="education">
-            <div class="section-label">04 / EDUCATION</div>
-
-            <div class="education-layout">
-                <div>
-                    <h2>Currently learning,<br><em>always creating.</em></h2>
                 </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section id="about" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-number">01 — ABOUT</p>
+
+                    <h2>
+                        A developer who likes
+                        <span>figuring things out.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <div class="about-text">
+
+                        <p>
+                            I'm <strong>Vedang Jaiswal</strong>, a Computer Science
+                            Engineering student at
+                            <strong>Bangalore Institute of Technology</strong>.
+                        </p>
+
+                        <p>
+                            I'm currently building my foundation in computer science
+                            through C, C++, Python, data structures, algorithms and
+                            competitive programming.
+                        </p>
+
+                        <p>
+                            At the same time, I enjoy experimenting with real-world
+                            projects involving AI, web development, game development
+                            and simulation.
+                        </p>
+
+                        <p>
+                            I don't want to just learn technologies — I want to
+                            understand how they work and use them to build things.
+                        </p>
+
+                        <div class="about-highlight">
+                            <span class="quote-mark">"</span>
+                            Learn. Build. Break. Debug. Repeat.
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-card">
+
+                        <div class="code-line">
+                            <span class="line-number">01</span>
+                            <span class="code-keyword">const</span>
+                            <span class="code-variable">developer</span> = {
+                        </div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">name</span>:
+                            <span class="code-string">"Vedang Jaiswal"</span>,
+                        </div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">username</span>:
+                            <span class="code-string">"Veduisback"</span>,
+                        </div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">education</span>:
+                            <span class="code-string">"B.E. CSE"</span>,
+                        </div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">college</span>:
+                            <span class="code-string">
+                                "BIT Bangalore"
+                            </span>,
+                        </div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">focus</span>: [
+                        </div>
+
+                        <div class="code-line double-indent">
+                            <span class="code-string">"DSA"</span>,
+                        </div>
+
+                        <div class="code-line double-indent">
+                            <span class="code-string">"C++"</span>,
+                        </div>
+
+                        <div class="code-line double-indent">
+                            <span class="code-string">"AI"</span>,
+                        </div>
+
+                        <div class="code-line double-indent">
+                            <span class="code-string">"Web Development"</span>
+                        </div>
+
+                        <div class="code-line indent">],</div>
+
+                        <div class="code-line indent">
+                            <span class="code-property">status</span>:
+                            <span class="code-string">"Learning"</span>
+                        </div>
+
+                        <div class="code-line">};</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SKILLS ================= -->
+
+        <section id="skills" class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-number">02 — SKILLS</p>
+
+                    <h2>
+                        Technologies I'm
+                        <span>learning & building with.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+                    <!-- Programming -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            &lt;/&gt;
+                        </div>
+
+                        <h3>Programming</h3>
+
+                        <p>
+                            Languages and fundamentals I'm actively developing.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>C</span>
+                            <span>C++</span>
+                            <span>Python</span>
+                            <span>Data Structures</span>
+                            <span>Algorithms</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Competitive Programming -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            ⚡
+                        </div>
+
+                        <h3>Competitive Programming</h3>
+
+                        <p>
+                            Solving algorithmic problems and improving problem
+                            solving through platforms like LeetCode and Codeforces.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>LeetCode</span>
+                            <span>Codeforces</span>
+                            <span>DSA</span>
+                            <span>Problem Solving</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Web Development -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            🌐
+                        </div>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            Building responsive interfaces and full-stack
+                            applications.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>Express</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            ◈
+                        </div>
+
+                        <h3>AI & Machine Learning</h3>
+
+                        <p>
+                            Exploring generative AI, APIs, RAG-style systems and
+                            machine learning environments.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>Generative AI</span>
+                            <span>LLMs</span>
+                            <span>OpenRouter</span>
+                            <span>ML-Agents</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Game Development -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            🎮
+                        </div>
+
+                        <h3>Game Development</h3>
+
+                        <p>
+                            Experimenting with Unity and gameplay systems,
+                            including AI-controlled enemies.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>Unity</span>
+                            <span>C#</span>
+                            <span>NavMesh</span>
+                            <span>ML-Agents</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tools -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            ⚙
+                        </div>
+
+                        <h3>Tools & Platforms</h3>
+
+                        <p>
+                            Tools I use to build, test, deploy and manage projects.
+                        </p>
+
+                        <div class="skill-tags">
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>VS Code</span>
+                            <span>Firebase</span>
+                            <span>Render</span>
+                            <span>GitHub Pages</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section id="projects" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-number">03 — PROJECTS</p>
+
+                    <h2>
+                        Things I've
+                        <span>built & experimented with.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="projects-grid">
+
+
+                    <!-- Project 1 -->
+
+                    <article class="project-card featured-project">
+
+                        <div class="project-top">
+
+                            <span class="project-number">
+                                01
+                            </span>
+
+                            <span class="project-status">
+                                Featured
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            AI-Powered Personal Portfolio
+                        </h3>
+
+                        <p>
+                            A portfolio platform where users can enter their
+                            personal information, store their data and generate
+                            a personalized AI-powered portfolio experience.
+                        </p>
+
+                        <div class="project-features">
+
+                            <span>AI Chatbot</span>
+                            <span>Firebase</span>
+                            <span>OpenRouter</span>
+                            <span>Express</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <a
+                                href="https://github.com/Veduisback"
+                                target="_blank"
+                            >
+                                View Code ↗
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Project 2 -->
+
+                    <article class="project-card">
+
+                        <div class="project-top">
+
+                            <span class="project-number">
+                                02
+                            </span>
+
+                            <span class="project-icon">
+                                ◇
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            2D Digital Twin & Simulation
+                        </h3>
+
+                        <p>
+                            A hackathon concept for an editable 2D digital twin
+                            where users can modify terrain, buildings and
+                            geographical elements and simulate events such as
+                            fluid movement and tsunami propagation.
+                        </p>
+
+                        <div class="project-features">
+
+                            <span>2D Mapping</span>
+                            <span>Simulation</span>
+                            <span>Physics</span>
+                            <span>Interactive Map</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="coming-soon">
+                                Hackathon Project
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Project 3 -->
+
+                    <article class="project-card">
+
+                        <div class="project-top">
+
+                            <span class="project-number">
+                                03
+                            </span>
+
+                            <span class="project-icon">
+                                🎮
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Unity 1v1 FPS
+                        </h3>
+
+                        <p>
+                            A Unity-based 1v1 FPS prototype featuring player
+                            movement, shooting, health systems, hit markers,
+                            enemy AI and NavMesh-based navigation.
+                        </p>
+
+                        <div class="project-features">
+
+                            <span>Unity</span>
+                            <span>C#</span>
+                            <span>NavMesh</span>
+                            <span>Enemy AI</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="coming-soon">
+                                Game Development
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Project 4 -->
+
+                    <article class="project-card">
+
+                        <div class="project-top">
+
+                            <span class="project-number">
+                                04
+                            </span>
+
+                            <span class="project-icon">
+                                ◉
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            ML-Agent Experiments
+                        </h3>
+
+                        <p>
+                            Experiments with Unity ML-Agents involving
+                            reinforcement-learning environments and
+                            AI-controlled game agents.
+                        </p>
+
+                        <div class="project-features">
+
+                            <span>Python</span>
+                            <span>PyTorch</span>
+                            <span>Unity</span>
+                            <span>ML-Agents</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="coming-soon">
+                                Learning Project
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= JOURNEY ================= -->
+
+        <section id="experience" class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-number">04 — JOURNEY</p>
+
+                    <h2>
+                        My journey so
+                        <span>far.</span>
+                    </h2>
+
+                </div>
+
 
                 <div class="timeline">
-                    <div class="timeline-item">
-                        <span>NOW</span>
-                        <div>
-                            <h3>Class 12 — Humanities</h3>
-                            <p>
-                                English • Psychology • Political Science • Economics
-                                • Fine Arts • Sociology
-                            </p>
-                        </div>
-                    </div>
+
 
                     <div class="timeline-item">
-                        <span>NEXT</span>
-                        <div>
-                            <h3>Fashion Design</h3>
-                            <p>
-                                Preparing to pursue Fashion Design in India and
-                                develop stronger skills in design, portfolio
-                                building and creative practice.
-                            </p>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-date">
+                            2025
                         </div>
+
+                        <div class="timeline-content">
+
+                            <h3>
+                                Completed Class 12
+                            </h3>
+
+                            <p>
+                                Completed Class 12 from Sudhir Memorial Institute,
+                                Liluah.
+                            </p>
+
+                        </div>
+
                     </div>
+
 
                     <div class="timeline-item">
-                        <span>FUTURE</span>
-                        <div>
-                            <h3>Build My Own Fashion Brand</h3>
-                            <p>
-                                My long-term goal is to create a clothing brand
-                                with its own identity, visual language and point of view.
-                            </p>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-date">
+                            2025
                         </div>
+
+                        <div class="timeline-content">
+
+                            <h3>
+                                Started Computer Science Journey
+                            </h3>
+
+                            <p>
+                                Began focusing seriously on programming,
+                                computer science fundamentals and problem
+                                solving.
+                            </p>
+
+                        </div>
+
                     </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-date">
+                            2025–Present
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <h3>
+                                B.E. Computer Science Engineering
+                            </h3>
+
+                            <p>
+                                Currently pursuing B.E. in Computer Science
+                                Engineering at Bangalore Institute of Technology.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-date">
+                            2026
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <h3>
+                                Competitive Programming
+                            </h3>
+
+                            <p>
+                                Started consistently working on data structures,
+                                algorithms and competitive programming problems
+                                across LeetCode and Codeforces.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-date">
+                            2026
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <h3>
+                                Exploring AI & Hackathons
+                            </h3>
+
+                            <p>
+                                Started building AI-powered applications and
+                                developing ideas around digital twins,
+                                simulations and hackathon projects.
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
+
         </section>
 
-        <!-- VISION -->
-        <section class="vision" id="vision">
-            <div class="vision-inner">
-                <p class="eyebrow">MY CREATIVE VISION</p>
-                <h2>
-                    “I want to create fashion that feels
-                    <em>like a personality,</em> not just an outfit.”
-                </h2>
-                <p>
-                    From the first sketch to the final styling detail, I want
-                    every piece to have a story.
-                </p>
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-number">05 — HIGHLIGHTS</p>
+
+                    <h2>
+                        What I'm
+                        <span>working towards.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="highlight-grid">
+
+                    <div class="highlight-card">
+
+                        <span class="highlight-number">01</span>
+
+                        <h3>
+                            Competitive Programming
+                        </h3>
+
+                        <p>
+                            Become stronger at DSA and competitive programming
+                            through consistent problem solving.
+                        </p>
+
+                    </div>
+
+
+                    <div class="highlight-card">
+
+                        <span class="highlight-number">02</span>
+
+                        <h3>
+                            Hackathons
+                        </h3>
+
+                        <p>
+                            Turn interesting ideas into working prototypes and
+                            become a stronger hackathon participant.
+                        </p>
+
+                    </div>
+
+
+                    <div class="highlight-card">
+
+                        <span class="highlight-number">03</span>
+
+                        <h3>
+                            AI Engineering
+                        </h3>
+
+                        <p>
+                            Build useful AI-powered products rather than only
+                            experimenting with AI APIs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="highlight-card">
+
+                        <span class="highlight-number">04</span>
+
+                        <h3>
+                            Open Source
+                        </h3>
+
+                        <p>
+                            Improve development skills by contributing to real
+                            projects and collaborating with other developers.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
+
         </section>
 
-        <!-- INTERESTS -->
-        <section class="section interests">
-            <div class="section-label">05 / BEYOND THE PORTFOLIO</div>
 
-            <div class="interest-grid">
-                <div class="interest-intro">
-                    <h2>Things that <em>inspire</em> me.</h2>
-                </div>
+        <!-- ================= CONTACT ================= -->
 
-                <div class="interest-tags">
-                    <span>Fashion</span>
-                    <span>Drawing</span>
-                    <span>Beauty</span>
-                    <span>Styling</span>
-                    <span>Colour</span>
-                    <span>Accessories</span>
-                    <span>Photography</span>
-                    <span>Interior Aesthetics</span>
-                    <span>Pinterest</span>
-                    <span>Visual Storytelling</span>
-                    <span>Pop Culture</span>
-                    <span>Indian Fashion</span>
-                </div>
-            </div>
-        </section>
+        <section id="contact" class="contact-section">
 
-        <!-- CONTACT -->
-        <section class="section contact" id="contact">
-            <div class="contact-box">
-                <div>
-                    <p class="eyebrow">06 / LET'S CONNECT</p>
-                    <h2>Have an idea?<br><em>Let's create.</em></h2>
-                </div>
+            <div class="container">
 
-                <div class="contact-details">
-                    <p>
-                        I'm always interested in creative conversations,
-                        fashion ideas, collaborations and new projects.
+                <div class="contact-box">
+
+                    <p class="section-number">
+                        06 — CONTACT
                     </p>
 
-                    <!-- Replace these placeholders with your real links/details -->
-                    <a href="mailto:your-email@example.com">your-email@example.com</a>
-                    <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
-                    <a href="#" target="_blank" rel="noopener">Pinterest ↗</a>
+                    <h2>
+                        Let's build something
+                        <span>interesting.</span>
+                    </h2>
+
+                    <p>
+                        Whether it's a project, hackathon idea, collaboration
+                        or just a discussion about technology — I'm always
+                        interested in building and learning.
+                    </p>
+
+                    <div class="contact-buttons">
+
+                        <a
+                            href="mailto:your-email@example.com"
+                            class="btn btn-primary"
+                        >
+                            Send Me an Email →
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/vedang-jaiswal-83a906317/"
+                            target="_blank"
+                            class="btn btn-secondary"
+                        >
+                            LinkedIn ↗
+                        </a>
+
+                    </div>
+
                 </div>
+
             </div>
+
         </section>
+
     </main>
 
+
+    <!-- ================= FOOTER ================= -->
+
     <footer>
-        <div class="logo">SJ<span>.</span></div>
-        <p>Designed & created by Sanaaya Jaiswal · 2026</p>
-        <a href="#home">Back to top ↑</a>
+
+        <div class="container footer-container">
+
+            <div>
+
+                <a href="#home" class="logo">
+                    <span>&lt;</span>Veduisback<span>/&gt;</span>
+                </a>
+
+                <p>
+                    B.E. CSE Student • Developer • Problem Solver
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a
+                    href="https://github.com/Veduisback"
+                    target="_blank"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/vedang-jaiswal-83a906317/"
+                    target="_blank"
+                >
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+            <p class="copyright">
+                © 2026 Vedang Jaiswal. Built with curiosity.
+            </p>
+
+        </div>
+
     </footer>
+
+
 </body>
 </html>
