@@ -22,6 +22,9 @@
 
 <body>
 
+    <!-- 3D Scene Background Canvas -->
+    <canvas id="three-bg-canvas"></canvas>
+
     <!-- ================= NAVBAR ================= -->
 
     <header class="navbar">
@@ -58,11 +61,14 @@
 
         <section id="home" class="hero">
 
+            <!-- Fullscreen GLSL Fragment Shader Canvas -->
+            <canvas id="glsl-hero-canvas"></canvas>
+
             <div class="hero-grid"></div>
 
             <div class="container hero-container">
 
-                <div class="hero-content">
+                <div class="hero-content" data-scroll-reveal="left">
 
                     <p class="eyebrow">
                         <span class="status-dot"></span>
@@ -133,7 +139,7 @@
 
                 <!-- Terminal -->
 
-                <div class="hero-terminal">
+                <div class="hero-terminal" data-scroll-reveal="right">
 
                     <div class="terminal-header">
 
@@ -218,7 +224,7 @@
 
                 <div class="about-grid">
 
-                    <div class="about-text">
+                    <div class="about-text" data-scroll-reveal="left">
 
                         <p>
                             I'm <strong>Vedang Jaiswal</strong>, a Computer Science
@@ -251,7 +257,7 @@
                     </div>
 
 
-                    <div class="about-card">
+                    <div class="about-card" data-scroll-reveal="right">
 
                         <div class="code-line">
                             <span class="line-number">01</span>
@@ -341,7 +347,7 @@
 
                     <!-- Programming -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="left">
 
                         <div class="skill-icon">
                             &lt;/&gt;
@@ -366,7 +372,7 @@
 
                     <!-- Competitive Programming -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="right">
 
                         <div class="skill-icon">
                             ⚡
@@ -391,7 +397,7 @@
 
                     <!-- Web Development -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="left">
 
                         <div class="skill-icon">
                             🌐
@@ -418,7 +424,7 @@
 
                     <!-- AI -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="right">
 
                         <div class="skill-icon">
                             ◈
@@ -443,7 +449,7 @@
 
                     <!-- Game Development -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="left">
 
                         <div class="skill-icon">
                             🎮
@@ -468,7 +474,7 @@
 
                     <!-- Tools -->
 
-                    <div class="skill-card">
+                    <div class="skill-card" data-scroll-reveal="right">
 
                         <div class="skill-icon">
                             ⚙
@@ -521,7 +527,7 @@
 
                     <!-- Project 1 -->
 
-                    <article class="project-card featured-project">
+                    <article class="project-card featured-project" data-scroll-reveal="left">
 
                         <div class="project-top">
 
@@ -570,7 +576,7 @@
 
                     <!-- Project 2 -->
 
-                    <article class="project-card">
+                    <article class="project-card" data-scroll-reveal="right">
 
                         <div class="project-top">
 
@@ -617,7 +623,7 @@
 
                     <!-- Project 3 -->
 
-                    <article class="project-card">
+                    <article class="project-card" data-scroll-reveal="left">
 
                         <div class="project-top">
 
@@ -663,7 +669,7 @@
 
                     <!-- Project 4 -->
 
-                    <article class="project-card">
+                    <article class="project-card" data-scroll-reveal="right">
 
                         <div class="project-top">
 
@@ -735,7 +741,7 @@
                 <div class="timeline">
 
 
-                    <div class="timeline-item">
+                    <div class="timeline-item" data-scroll-reveal="left">
 
                         <div class="timeline-dot"></div>
 
@@ -759,7 +765,7 @@
                     </div>
 
 
-                    <div class="timeline-item">
+                    <div class="timeline-item" data-scroll-reveal="right">
 
                         <div class="timeline-dot"></div>
 
@@ -784,7 +790,7 @@
                     </div>
 
 
-                    <div class="timeline-item">
+                    <div class="timeline-item" data-scroll-reveal="left">
 
                         <div class="timeline-dot"></div>
 
@@ -808,7 +814,7 @@
                     </div>
 
 
-                    <div class="timeline-item">
+                    <div class="timeline-item" data-scroll-reveal="right">
 
                         <div class="timeline-dot"></div>
 
@@ -833,7 +839,7 @@
                     </div>
 
 
-                    <div class="timeline-item">
+                    <div class="timeline-item" data-scroll-reveal="left">
 
                         <div class="timeline-dot"></div>
 
@@ -884,7 +890,7 @@
 
                 <div class="highlight-grid">
 
-                    <div class="highlight-card">
+                    <div class="highlight-card" data-scroll-reveal="left">
 
                         <span class="highlight-number">01</span>
 
@@ -900,7 +906,7 @@
                     </div>
 
 
-                    <div class="highlight-card">
+                    <div class="highlight-card" data-scroll-reveal="right">
 
                         <span class="highlight-number">02</span>
 
@@ -916,7 +922,7 @@
                     </div>
 
 
-                    <div class="highlight-card">
+                    <div class="highlight-card" data-scroll-reveal="left">
 
                         <span class="highlight-number">03</span>
 
@@ -932,7 +938,7 @@
                     </div>
 
 
-                    <div class="highlight-card">
+                    <div class="highlight-card" data-scroll-reveal="right">
 
                         <span class="highlight-number">04</span>
 
@@ -960,7 +966,7 @@
 
             <div class="container">
 
-                <div class="contact-box">
+                <div class="contact-box" data-scroll-reveal="left">
 
                     <p class="section-number">
                         06 — CONTACT
@@ -1053,6 +1059,11 @@
 
     </footer>
 
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Custom Space & Visual Engine -->
+    <script src="space-effects.js"></script>
 
 </body>
 </html>

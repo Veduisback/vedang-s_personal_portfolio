@@ -1379,3 +1379,171 @@ footer p {
     }
 
 }
+
+
+/* =========================================================
+   SPACE THEME & WEBGL VISUAL ENHANCEMENTS
+   ========================================================= */
+
+/* Background Canvas Elements */
+#glsl-hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+#three-bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Hero Section Layering */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-grid {
+    z-index: 1;
+}
+
+/* ================= SCROLL ENTRANCE ANIMATIONS ================= */
+[data-scroll-reveal] {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-scroll-reveal="left"] {
+    transform: translateX(-100px);
+}
+
+[data-scroll-reveal="right"] {
+    transform: translateX(100px);
+}
+
+[data-scroll-reveal].is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ================= CUSTOM SPACE THEME CURSOR ================= */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor input,
+body.has-custom-cursor textarea {
+    cursor: none !important;
+}
+
+#space-cursor-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+#space-cursor-dot {
+    position: fixed;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    background: #38bdf8;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 10px #38bdf8, 0 0 20px #8b5cf6;
+    transition: transform 0.05s linear;
+}
+
+#space-cursor-ring {
+    position: fixed;
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(139, 92, 246, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-node {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ec4899;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #ec4899;
+}
+
+.node-n { top: -2px; }
+.node-e { right: -2px; }
+.node-s { bottom: -2px; }
+.node-w { left: -2px; }
+
+/* Cursor Hover State */
+.cursor-hover #space-cursor-ring {
+    border-color: rgba(56, 189, 248, 0.9);
+    background: rgba(139, 92, 246, 0.15);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.5), inset 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+.cursor-hover #space-cursor-dot {
+    background: #ec4899;
+    box-shadow: 0 0 14px #ec4899, 0 0 25px #ec4899;
+}
+
+/* Click Sparkle Effects */
+.space-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(135deg, #38bdf8, #ec4899);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    [data-scroll-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    
+    body.has-custom-cursor,
+    body.has-custom-cursor * {
+        cursor: auto !important;
+    }
+    
+    #space-cursor-container {
+        display: none !important;
+    }
+}
+
